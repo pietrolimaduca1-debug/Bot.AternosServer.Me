@@ -1,0 +1,24 @@
+Nome: Bot NPC do Minecraft 24 horas por dia, 7 dias por semana
+
+em:
+  empurrar:
+    ramos: [ principal ]
+  workflow_dispatch: # Permite ativar o NPC de forma manual a partir do painel web
+
+empregos:
+  executar-bot:
+    Executa em: ubuntu-latest
+    etapas:
+    - nome: Clonar repositório
+      usa: actions/checkout@v4
+
+    - nome: Configurar Node.js
+      usa: actions/setup-node@v4
+      com:
+        versão do nó: 18
+
+    - nome: Instalar dependências do Mineflayer
+      Execute: npm install mineflayer
+
+    - nome: Executar script do NPC
+      executar: node bot.js
